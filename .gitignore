@@ -1,0 +1,8 @@
+main.tex
+*.pdf
+*.aux
+emile.jpg
+*.log
+*.out
+*.pdf 
+*.synctex.gz
