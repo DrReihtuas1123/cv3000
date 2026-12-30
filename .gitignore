@@ -6,3 +6,4 @@ emile.jpg
 *.out
 *.pdf 
 *.synctex.gz
+test*
