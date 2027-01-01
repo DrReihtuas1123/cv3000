@@ -1,5 +1,7 @@
 # A CV template in LaTeX
 
+[./example.pdf]
+
 ## Contents
 
 ### Identity 
