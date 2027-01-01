@@ -231,15 +231,16 @@
   \vspace{.2cm}
   }
 
-\newcommand{\educationitem}[4]{
-  % #1 
-  % #2 
-  % #3 
-  % #4 
+\newcommand{\educationitem}[5]{
+  % #1 Name
+  % #2 What
+  % #3 Date 
+  % #4 Where
+  % #5 Description
   \raggedright
+  {\textbf{#1}} \\
   \begin{small}
-    \setlength{\parindent}{0pt}
-  {\textbf{ #1 $\vert$ #2 }} \par 
+  #2 \\
   \vspace{0.1cm}
   \begin{tabular}{p{5pt} l}
     \faCalendar & #3 \\
