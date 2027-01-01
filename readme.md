@@ -1,6 +1,6 @@
 # A CV template in LaTeX
 
-![./example.pdf](./example.pdf)
+![./example.pdf](./example.png)
 
 ## Contents
 
