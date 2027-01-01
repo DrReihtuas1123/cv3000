@@ -1,9 +1,9 @@
-main.tex
+main*
 *.pdf
 *.aux
 emile.jpg
 *.log
 *.out
-*.pdf 
+.pdf 
 *.synctex.gz
 test*
