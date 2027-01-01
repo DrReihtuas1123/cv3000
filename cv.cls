@@ -32,8 +32,9 @@
 % =====================================
 
 \definecolor{headerbg}{HTML}{531253}
-\definecolor{columnbg}{HTML}{ECDCB0}
-\definecolor{text1}{HTML}{A5D8FF}
+\definecolor{columnbg}{HTML}{C6D8FF}
+\definecolor{text1}{HTML}{0077B6}
+\definecolor{underline}{HTML}{388659}
 \definecolor{fadedtext}{HTML}{857C8D}
 
 
@@ -45,6 +46,13 @@
 \def\cv@lcrightmargin{2}
 \def\cv@lctextyshift{-8.5}
 \def\cv@rcwidth{10.5}
+
+\newcommand{\name}[1]{\def\cv@name{\uppercase{#1}}}
+\newcommand{\address}[1]{\def\cv@address{#1}}
+\newcommand{\phone}[1]{\def\cv@phone{#1}}
+\newcommand{\email}[1]{\def\cv@email{#1}}
+\newcommand{\position}[1]{\def\cv@position{#1}}
+\newcommand{\photo}[1]{\def\cv@photo{#1}}
 
 
 \newcommand{\definetikzvar}{
@@ -64,13 +72,6 @@
     \photobgheight = 10;
   }
 }
-\newcommand{\name}[1]{\def\cv@name{\uppercase{#1}}}
-\newcommand{\address}[1]{\def\cv@address{#1}}
-\newcommand{\phone}[1]{\def\cv@phone{#1}}
-\newcommand{\email}[1]{\def\cv@email{#1}}
-\newcommand{\photo}[1]{\def\cv@photo{#1}}
-\newcommand{\position}[1]{\def\cv@position{#1}}
-
 
 % =====================================
 % =         Text Things               =
