@@ -180,10 +180,10 @@
     anchor=base,
     draw=text1,
     rounded corners=2pt,
-    inner xsep=0.15cm,
-    inner ysep=2pt,
+    inner xsep=2pt,
+    inner ysep=4pt,
     text height=5pt,
-    text depth=1pt
+    text depth=0pt
   ]{#1};%
   \hspace{2pt}%
 }
