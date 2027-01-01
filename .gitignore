@@ -4,6 +4,5 @@ main*
 emile.jpg
 *.log
 *.out
-.pdf 
 *.synctex.gz
 test*
