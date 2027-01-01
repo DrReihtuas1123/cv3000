@@ -1,6 +1,6 @@
 # A CV template in LaTeX
 
-![./example.pdf](https://github.com/DrReihtuas1123/cv3000/master/example.pdf)
+![./example.pdf](./example.pdf)
 
 ## Contents
 
