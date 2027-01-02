@@ -27,25 +27,34 @@
 }
 \pagestyle{empty}
 
+% TODO : Make margins be the same on both sides and for all minipages (automated)
+
 % =====================================
 % =             colors                =
 % =====================================
 
-\definecolor{headerbg}{HTML}{531253}
-\definecolor{columnbg}{HTML}{C6D8FF}
-\definecolor{text1}{HTML}{0077B6}
-\definecolor{underline}{HTML}{388659}
-\definecolor{fadedtext}{HTML}{857C8D}
+%\definecolor{headerbg}{HTML}{531253}
+\definecolor{headerbg}{HTML}{4E148C}
+\definecolor{columnbg}{HTML}{DDF5FF}
+\definecolor{underline}{HTML}{2C0735}
+\definecolor{fadedtext}{HTML}{000000}
 
 
 % =====================================
 % =            Variables              =
 % =====================================
+%
+% lc = left column
+% rc = right column
 
 \def\cv@rcrightmargin{9}
 \def\cv@lcrightmargin{2}
 \def\cv@lctextyshift{-8.5}
-\def\cv@rcwidth{10.5}
+%\def\cv@rctextwidth{10.5}
+\def\cv@lctextwidth{5.4}
+\def\cv@rctextyshift{-6.5}
+
+\pgfmathsetmacro{\cv@rctextwidth}{\paperwidth/1cm - 1.2 - 9}
 
 \newcommand{\name}[1]{\def\cv@name{\uppercase{#1}}}
 \newcommand{\address}[1]{\def\cv@address{#1}}
@@ -66,8 +75,9 @@
     \photozoom = 3;
     \photoradius = \r+\photozoom;
     \headerheight = 6;
-    \rightmargin = 35; % why is it not in cm
-    \lctopmargin = -0.75; % lc=left column
+    \rightmargin = 1.2; % why is it not in cm
+    \lctextrightmargin = \rightmargin + 0.5;
+    \lctopmargin = -0.75; 
     \borderradius = 1;
     \photobgheight = 10;
   }
@@ -96,7 +106,7 @@
 }
 
 \newcommand{\makeheader}{
- \textbox{\cv@rcrightmargin cm}{-1.5cm}{\cv@rcwidth cm}{
+ \textbox{\cv@rcrightmargin cm}{-1.5cm}{\cv@rctextwidth cm}{
 	{\Huge \bfseries \textcolor{white}{\cv@name}} \\
 	$ $\\
 	{\Large \textcolor{white}{\textbf{\cv@position}}} \\
@@ -125,24 +135,24 @@
 
 % Experiences 
 \newcommand{\rightcolumn}[1]{
- \textbox{\cv@rcrightmargin cm}{-6.5cm}{\cv@rcwidth cm}{
+ \textbox{\cv@rcrightmargin cm}{\cv@rctextyshift cm}{\cv@rctextwidth cm}{
  	% ligne sur le côté ??? 
   #1
   }
 }
 
 \newenvironment{cvexperience}{
- 	\cvtitle{Experience}{text1}
+ 	\cvtitle{Experience}{underline}
   }{}
 
 \newcommand{\leftcolumn}[1]{
-  \textbox{\cv@lcrightmargin cm}{\cv@lctextyshift}{5.5cm}{
+  \textbox{\cv@lcrightmargin cm}{\cv@lctextyshift cm}{\cv@lctextwidth cm}{
         #1
   }
 }
 
 \newenvironment{cvlanguage}{
-  \cvtitle{Languages}{text1}
+  \cvtitle{Languages}{underline}
     \begin{tabular}{l c l}
   }{
     \end{tabular}
@@ -150,7 +160,7 @@
 
 
 \newenvironment{cvtaglist}[1]{%
-  \cvtitle{#1}{text1}
+  \cvtitle{#1}{underline}
   \par
   \RaggedRight
   \setlength{\spaceskip}{3pt plus 0pt minus 0pt}%
@@ -171,14 +181,14 @@
 }
 
 \newenvironment{cvrefs}{
-  \cvtitle{References}{text1}
+  \cvtitle{References}{underline}
 }{}
 
 
-\newcommand{\cvtag}[1]{% % TODO : centered text + space btw lines
+\newcommand{\cvtag}[1]{% 
   \tikz[baseline]\node[
     anchor=base,
-    draw=text1,
+    draw=underline,
     rounded corners=2pt,
     inner xsep=2pt,
     inner ysep=4pt,
@@ -190,17 +200,17 @@
 
 
 \newenvironment{cveducation}{
-  \cvtitle{Education}{text1}
+  \cvtitle{Education}{underline}
 }{}
 
 \newenvironment{aboutme}{
-  \cvtitle{About Me}{text1}
+  \cvtitle{About Me}{underline}
   \begin{small}
   }{\end{small}}
 
 \newenvironment{cvprojects}{
   % Projets + Thesis
-  \cvtitle{Projects}{text1}
+  \cvtitle{Projects}{underline}
 }{}
 
 \newcommand{\languageitem}[2]{
@@ -227,7 +237,7 @@
   \end{small}
   \vspace{-5pt}
   \noindent
-  \tikz[baseline=0pt]{\draw[dashed, line width=1pt, color=text1] (0,0)--(\linewidth,0); }\par
+  \tikz[baseline=0pt]{\draw[dashed, line width=1pt, color=underline] (0,0)--(\linewidth,0); }\par
   \vspace{.2cm}
   }
 
@@ -241,20 +251,23 @@
   {\textbf{#1}} \\
   \begin{small}
   #2 \\
-  \vspace{0.1cm}
-  \begin{tabular}{p{5pt} l}
-    \faCalendar & #3 \\
-    \faMapMarker & #4 \\
-  \end{tabular} \par
+  \vspace{0.2cm}
+  %\begin{tabular}{p{5pt} l}
+  %  \faCalendar & #3 \\
+  %  \faMapMarker & #4 \\
+  %\end{tabular} \par
+  #3 \par 
+  #4 \par
   \end{small}
+  \vspace{-5pt}
   \noindent
-  \tikz[baseline=0pt]{\draw[dashed, line width=1pt, color=text1] (0,0)--(\linewidth,0); }\par
+  \tikz[baseline=0pt]{\draw[dashed, line width=1pt, color=underline] (0,0)--(\linewidth,0); }\par
   \vspace{.2cm}
 }
 
 
 % Experiences
-\newcommand{\experienceitem}[5]{ % TODO : wrap inside something for multi-cols
+\newcommand{\experienceitem}[5]{ 
 	% #1 Position
 	% #2 Employer
 	% #3 Date
@@ -274,7 +287,7 @@
   \end{small}
   \vspace{-5pt}
   \noindent
-  \tikz[baseline=0pt]{\draw[dashed, line width=1pt, color=text1] (0,0)--(\linewidth,0); }\par
+  \tikz[baseline=0pt]{\draw[dashed, line width=1pt, color=underline] (0,0)--(\linewidth,0); }\par
   \vspace{.2cm}
 }
 
@@ -307,7 +320,7 @@
 \newcommand{\drawbg}{
   \begin{tikzpicture}[remember picture,overlay]
     % coordinates
-    \coordinate (A) at ($(current page.north west)+(\rightmargin, \lctopmargin)$); 
+    \coordinate (A) at ($(current page.north west)+(\rightmargin * 1cm, \lctopmargin)$); 
     \coordinate (B) at ($(A)+(\r, -\r)$);
     \coordinate(C) at ($(A) + (0,\lcyshift)$);
       
